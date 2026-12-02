@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Voice Assistant</string>
+    <string name="chat_console">Assistant Chat</string>
+    <string name="accessibility_service_label">Voice Assistant Automation</string>
+    <string name="accessibility_service_description">Lets the voice assistant read the screen, tap, type, scroll and perform gestures on your behalf. Screen content in sensitive apps is never sent to AI.</string>
+    <string name="recognition_service_label">Voice Assistant Speech Engine</string>
+    <string name="notification_channel_assistant">Assistant listening</string>
+    <string name="notification_channel_overlay">Chat overlay</string>
+    <string name="notification_listening">Listening for commands</string>
+    <string name="action_approve">Approve</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save_backup">Save &amp; Backup</string>
+    <string name="action_stop_generation">Stop</string>
+    <string name="hint_composer">Type or speak a command…</string>
+    <string name="provider_auto">Auto Chain</string>
+    <string name="mode_chat">Chat</string>
+    <string name="mode_agent">Agent</string>
+</resources>

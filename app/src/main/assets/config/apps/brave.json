@@ -1,0 +1,52 @@
+{
+"package": "com.brave.browser",
+"aliases": ["brave", "brave browser", "ब्रेव"],
+"behavior": {
+"prefer_for_web": false,
+"supports_incognito": true
+},
+"voice": {
+"hints": ["new tab", "incognito", "search", "refresh", "back", "find in page"]
+},
+"security": {
+"sendScreenToAI": "on_error_only",
+"confirmActions": []
+},
+"actions": {
+"open_url": {
+"description": "Navigate to a URL or search query in Brave",
+"slots": ["query"],
+"steps": [
+{ "step": 1, "name": "focus_url_bar", "action": "click", "target": { "idSuffix": "url_bar", "desc": "Search or type URL" } },
+{ "step": 2, "name": "enter_url", "action": "type_text", "target": { "idSuffix": "url_bar" }, "value": "{query}" },
+{ "step": 3, "name": "submit", "action": "key_action", "value": "ENTER", "wait_for": "window_update" }
+]
+},
+"new_tab": {
+"description": "Open a new browser tab",
+"slots": [],
+"steps": [
+{ "step": 1, "name": "open_switcher", "action": "click", "target": { "idSuffix": "tab_switcher_button", "desc": "Switch or close tabs" } },
+{ "step": 2, "name": "add_tab", "action": "click", "target": { "idSuffix": "new_tab_button", "text": "New tab" }, "wait_for": "window_update" }
+]
+},
+"new_incognito_tab": {
+"description": "Open a new private/incognito tab",
+"slots": [],
+"steps": [
+{ "step": 1, "name": "open_menu", "action": "click", "target": { "idSuffix": "menu_button", "desc": "More options" } },
+{ "step": 2, "name": "select_incognito", "action": "click", "target": { "textContains": "Incognito" }, "wait_for": "window_update" }
+]
+},
+"refresh": {
+"description": "Reload current page",
+"slots": [],
+"steps": [
+{ "step": 1, "name": "reload", "action": "click", "target": { "idSuffix": "refresh_button", "desc": "Refresh page" } }
+]
+}
+},
+"selectorCache": {},
+"macros": [],
+"ai": { "allow_vision": true }
+}

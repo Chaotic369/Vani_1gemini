@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "_comment": "User-owned overrides. Highest precedence. The AI Config Compiler is forbidden from editing this file.",
+  "engine": {},
+  "apps": {},
+  "security": {}
+}

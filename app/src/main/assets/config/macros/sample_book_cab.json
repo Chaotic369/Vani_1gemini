@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "id": "book_cab_to_office",
+  "name": "Book cab to office",
+  "description": "Open Uber, tap Work, and confirm the ride",
+  "app": "com.ubercab",
+  "risk": "pay",
+  "triggers": [
+    "book cab to office",
+    "office ke liye cab book karo",
+    "ऑफिस के लिए कैब बुक करो",
+    "cab to office",
+    "uber office"
+  ],
+  "slots": [],
+  "defaultTimeoutMs": 3000,
+  "steps": [
+    {
+      "step": 1,
+      "name": "open_uber",
+      "action": "launch",
+      "target": { "package": "com.ubercab" },
+      "wait_for": { "windowChanged": true }
+    },
+    {
+      "step": 2,
+      "name": "tap_work",
+      "action": "click",
+      "target": { "text": "Work", "desc": "Work", "classIndex": "android.widget.TextView[2]" },
+      "wait_for": { "textAppeared": "Confirm" }
+    },
+    {
+      "step": 3,
+      "name": "confirm_booking",
+      "action": "confirm",
+      "prompt": "Book a cab to Work?"
+    },
+    {
+      "step": 4,
+      "name": "tap_confirm",
+      "action": "click",
+      "target": { "textContains": "Confirm", "descContains": "Confirm" },
+      "wait_for": { "windowChanged": true }
+    }
+  ]
+}

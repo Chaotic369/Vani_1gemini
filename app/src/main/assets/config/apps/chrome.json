@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "package": "com.android.chrome",
+  "match": {
+    "packages": ["com.android.chrome"],
+    "aliases": ["chrome", "google chrome", "क्रोम"]
+  },
+  "behavior": { "launch": "package", "supportsClone": false, "popupDismiss": ["No thanks", "Got it", "Dismiss"] },
+  "voice": { "vocabulary": ["chrome", "tab", "incognito", "refresh", "find in page"] },
+  "security": { "sendScreenToAI": "on_error_only", "confirm": [] },
+  "ai": { "allowSelectorHealing": true, "maxTreeNodes": 200 },
+  "actions": {
+    "google_search": {
+      "description": "Search Google in Chrome",
+      "triggers": ["chrome search {query}", "google {query}"],
+      "slots": ["query"],
+      "steps": [
+        { "step": 1, "name": "open_app", "action": "launch", "target": { "package": "com.android.chrome" } },
+        { "step": 2, "name": "focus_url", "action": "click", "target": { "idSuffix": "url_bar" } },
+        { "step": 3, "name": "type_query", "action": "type_text", "target": { "idSuffix": "url_bar" }, "value": "{query}" },
+        { "step": 4, "name": "submit", "action": "ime_enter" }
+      ]
+    },
+    "open_site": {
+      "description": "Open a website",
+      "triggers": ["open site {site}", "{site} website kholo"],
+      "slots": ["site"],
+      "steps": [
+        { "step": 1, "name": "open_app", "action": "launch", "target": { "package": "com.android.chrome" } },
+        { "step": 2, "name": "focus_url", "action": "click", "target": { "idSuffix": "url_bar" } },
+        { "step": 3, "name": "type_site", "action": "type_text", "target": { "idSuffix": "url_bar" }, "value": "{site}" },
+        { "step": 4, "name": "submit", "action": "ime_enter" }
+      ]
+    },
+    "new_tab": {
+      "description": "Open a new tab",
+      "triggers": ["new tab", "naya tab"],
+      "slots": [],
+      "steps": [
+        { "step": 1, "name": "menu", "action": "click", "target": { "idSuffix": "menu_button" } },
+        { "step": 2, "name": "new_tab", "action": "click", "target": { "text": "New tab" } }
+      ]
+    },
+    "incognito": {
+      "description": "Open a new incognito tab",
+      "triggers": ["incognito tab", "incognito kholo"],
+      "slots": [],
+      "steps": [
+        { "step": 1, "name": "menu", "action": "click", "target": { "idSuffix": "menu_button" } },
+        { "step": 2, "name": "incognito", "action": "click", "target": { "text": "New Incognito tab" } }
+      ]
+    },
+    "close_tab": {
+      "description": "Close current tab",
+      "triggers": ["close tab", "tab band karo"],
+      "slots": [],
+      "steps": [{ "step": 1, "name": "close", "action": "click", "target": { "idSuffix": "close_button", "desc": "Close tab" } }]
+    },
+    "refresh": {
+      "description": "Reload the page",
+      "triggers": ["refresh", "reload page"],
+      "slots": [],
+      "steps": [
+        { "step": 1, "name": "menu", "action": "click", "target": { "idSuffix": "menu_button" } },
+        { "step": 2, "name": "reload", "action": "click", "target": { "desc": "Refresh" } }
+      ]
+    },
+    "find_in_page": {
+      "description": "Find text in page",
+      "triggers": ["find {query} in page", "page me {query} dhundo"],
+      "slots": ["query"],
+      "steps": [
+        { "step": 1, "name": "menu", "action": "click", "target": { "idSuffix": "menu_button" } },
+        { "step": 2, "name": "find", "action": "click", "target": { "text": "Find in page" } },
+        { "step": 3, "name": "type_query", "action": "type_text", "target": { "idSuffix": "find_query" }, "value": "{query}" },
+        { "step": 4, "name": "submit", "action": "ime_enter" }
+      ]
+    },
+    "next_tab": {
+      "description": "Switch to the next tab",
+      "triggers": ["next tab", "agla tab"],
+      "slots": [],
+      "steps": [{ "step": 1, "name": "swipe_tab", "action": "swipe", "target": { "xy": { "xPct": 0.8, "yPct": 0.12 } }, "options": { "toXPct": 0.2, "toYPct": 0.12 } }]
+    }
+  },
+  "selectorCache": {},
+  "macros": []
+}

@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "package": "",
+  "_template": true,
+  "_comment": "Teachable target 'sweeney' (also usable for custom Apps folder shortcuts). Fill in the package name or teach a macro by voice.",
+  "match": { "packages": [], "aliases": ["sweeney", "sweeny", "apps folder"] },
+  "behavior": { "launch": "package", "supportsClone": false, "popupDismiss": [] },
+  "voice": { "vocabulary": ["sweeney"] },
+  "security": { "sendScreenToAI": "on_error_only", "confirm": ["send", "pay", "delete"] },
+  "ai": { "allowSelectorHealing": true, "maxTreeNodes": 200 },
+  "actions": {},
+  "selectorCache": {},
+  "macros": []
+}

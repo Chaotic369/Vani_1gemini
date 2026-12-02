@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "package": "com.google.android.youtube",
+  "match": {
+    "packages": ["com.google.android.youtube", "app.revanced.android.youtube", "com.vanced.android.youtube"],
+    "aliases": ["youtube", "yt", "यूट्यूब"]
+  },
+  "behavior": { "launch": "package", "supportsClone": false, "popupDismiss": ["Skip", "No thanks", "Dismiss"] },
+  "voice": { "vocabulary": ["youtube", "subscribe", "playlist", "fullscreen", "skip ad"] },
+  "security": { "sendScreenToAI": "on_error_only", "confirm": [] },
+  "ai": { "allowSelectorHealing": true, "maxTreeNodes": 200 },
+  "actions": {
+    "search_play": {
+      "description": "Search YouTube and play the first result",
+      "triggers": ["youtube search {query}", "play {query} on youtube", "youtube pe {query} chalao"],
+      "slots": ["query"],
+      "steps": [
+        { "step": 1, "name": "open_app", "action": "launch", "target": { "package": "com.google.android.youtube" } },
+        { "step": 2, "name": "open_search", "action": "click", "target": { "idSuffix": "menu_item_1", "desc": "Search" } },
+        { "step": 3, "name": "type_query", "action": "type_text", "target": { "idSuffix": "search_edit_text" }, "value": "{query}" },
+        { "step": 4, "name": "submit", "action": "ime_enter" },
+        { "step": 5, "name": "play_first", "action": "click", "target": { "descContains": "video" }, "wait_for": { "nodeExists": { "idSuffix": "player_view" } } }
+      ]
+    },
+    "search": {
+      "description": "Search YouTube without playing",
+      "triggers": ["youtube search only {query}"],
+      "slots": ["query"],
+      "steps": [
+        { "step": 1, "name": "open_app", "action": "launch", "target": { "package": "com.google.android.youtube" } },
+        { "step": 2, "name": "open_search", "action": "click", "target": { "desc": "Search" } },
+        { "step": 3, "name": "type_query", "action": "type_text", "target": { "idSuffix": "search_edit_text" }, "value": "{query}" },
+        { "step": 4, "name": "submit", "action": "ime_enter" }
+      ]
+    },
+    "play_pause": {
+      "description": "Toggle playback",
+      "triggers": ["pause video", "play video", "video roko"],
+      "slots": [],
+      "steps": [{ "step": 1, "name": "media_key", "action": "media_key", "value": "PLAY_PAUSE" }]
+    },
+    "seek_forward": {
+      "description": "Seek forward N seconds (double-tap right)",
+      "triggers": ["forward {seconds} seconds", "aage {seconds} second"],
+      "slots": ["seconds"],
+      "steps": [{ "step": 1, "name": "double_tap_right", "action": "double_tap", "target": { "xy": { "xPct": 0.8, "yPct": 0.3 } }, "options": { "repeatPer10s": "{seconds}" } }]
+    },
+    "seek_back": {
+      "description": "Seek back N seconds (double-tap left)",
+      "triggers": ["back {seconds} seconds", "peeche {seconds} second"],
+      "slots": ["seconds"],
+      "steps": [{ "step": 1, "name": "double_tap_left", "action": "double_tap", "target": { "xy": { "xPct": 0.2, "yPct": 0.3 } }, "options": { "repeatPer10s": "{seconds}" } }]
+    },
+    "fullscreen": {
+      "description": "Enter fullscreen",
+      "triggers": ["fullscreen", "full screen karo"],
+      "slots": [],
+      "steps": [{ "step": 1, "name": "tap_fullscreen", "action": "click", "target": { "idSuffix": "fullscreen_button", "desc": "Enter fullscreen" } }]
+    },
+    "like": {
+      "description": "Like the current video",
+      "triggers": ["like video", "like karo"],
+      "slots": [],
+      "steps": [{ "step": 1, "name": "tap_like", "action": "click", "target": { "idSuffix": "like_button", "descContains": "like" } }]
+    },
+    "subscribe": {
+      "description": "Subscribe to the current channel",
+      "triggers": ["subscribe", "subscribe karo"],
+      "slots": [],
+      "steps": [{ "step": 1, "name": "tap_subscribe", "action": "click", "target": { "text": "Subscribe" } }]
+    },
+    "save_playlist": {
+      "description": "Save video to a playlist",
+      "triggers": ["save to playlist {playlist}"],
+      "slots": ["playlist"],
+      "steps": [
+        { "step": 1, "name": "tap_save", "action": "click", "target": { "text": "Save" } },
+        { "step": 2, "name": "pick_playlist", "action": "click", "target": { "textContains": "{playlist}" } },
+        { "step": 3, "name": "done", "action": "click", "target": { "text": "Done" } }
+      ]
+    },
+    "skip_ad": {
+      "description": "Skip the ad if a skip button is present",
+      "triggers": ["skip ad", "ad skip karo"],
+      "slots": [],
+      "steps": [{ "step": 1, "name": "tap_skip", "action": "click", "target": { "idSuffix": "skip_ad_button", "textContains": "Skip" }, "optional": true }]
+    }
+  },
+  "selectorCache": {},
+  "macros": []
+}

@@ -1,0 +1,42 @@
+{
+"package": "com.android.camera2",
+"aliases": ["camera", "cam", "कैमरा", "photo"],
+"behavior": {
+"default_mode": "photo"
+},
+"voice": {
+"hints": ["take photo", "selfie", "record video", "switch camera"]
+},
+"security": {
+"sendScreenToAI": "never",
+"confirmActions": ["delete"]
+},
+"actions": {
+"take_photo": {
+"description": "Capture a photo using shutter button",
+"slots": [],
+"steps": [
+{ "step": 1, "name": "shutter", "action": "click", "target": { "idSuffix": "shutter_button", "desc": "Shutter" }, "wait_for": "window_update" }
+]
+},
+"take_selfie": {
+"description": "Switch to front camera and capture photo",
+"slots": [],
+"steps": [
+{ "step": 1, "name": "flip_camera", "action": "click", "target": { "idSuffix": "camera_switcher", "desc": "Switch camera" }, "wait_for": "window_update" },
+{ "step": 2, "name": "shutter", "action": "click", "target": { "idSuffix": "shutter_button", "desc": "Shutter" } }
+]
+},
+"start_video": {
+"description": "Start video recording",
+"slots": [],
+"steps": [
+{ "step": 1, "name": "video_mode", "action": "click", "target": { "descContains": "Video" } },
+{ "step": 2, "name": "record", "action": "click", "target": { "idSuffix": "shutter_button", "desc": "Record" } }
+]
+}
+},
+"selectorCache": {},
+"macros": [],
+"ai": { "allow_vision": false }
+}

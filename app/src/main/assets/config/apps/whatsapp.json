@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "package": "com.whatsapp",
+  "match": {
+    "packages": ["com.whatsapp", "com.whatsapp.w4b"],
+    "aliases": ["whatsapp", "wa", "व्हाट्सएप", "whatsapp business"]
+  },
+  "behavior": {
+    "launch": "package",
+    "supportsClone": true,
+    "popupDismiss": ["Not now", "Skip", "Later", "OK"]
+  },
+  "voice": {
+    "vocabulary": ["whatsapp", "message", "video call", "voice call", "send photo"]
+  },
+  "security": {
+    "sendScreenToAI": "on_error_only",
+    "confirm": ["send", "call", "delete"]
+  },
+  "ai": {
+    "allowSelectorHealing": true,
+    "maxTreeNodes": 250
+  },
+  "actions": {
+    "send_message": {
+      "description": "Send a chat message to a specific contact",
+      "triggers": [
+        "whatsapp {contact} {message}",
+        "{contact} ko whatsapp pe {message} bhejo",
+        "send {message} to {contact} on whatsapp"
+      ],
+      "slots": ["contact", "message"],
+      "risk": "send",
+      "steps": [
+        { "step": 1, "name": "open_app", "action": "launch", "target": { "package": "com.whatsapp" }, "wait_for": { "windowChanged": true } },
+        { "step": 2, "name": "open_search", "action": "click", "target": { "idSuffix": "menuitem_search", "desc": "Search" } },
+        { "step": 3, "name": "type_contact", "action": "type_text", "target": { "idSuffix": "search_src_text" }, "value": "{contact}" },
+        { "step": 4, "name": "select_contact", "action": "click", "target": { "idSuffix": "conversations_row_contact_name", "textContains": "{contact}" }, "wait_for": { "windowChanged": true } },
+        { "step": 5, "name": "type_message", "action": "type_text", "target": { "idSuffix": "entry" }, "value": "{message}" },
+        { "step": 6, "name": "confirm_send", "action": "confirm", "prompt": "Send \"{message}\" to {contact}?" },
+        { "step": 7, "name": "send", "action": "click", "target": { "idSuffix": "send", "desc": "Send" } }
+      ]
+    },
+    "voice_call": {
+      "description": "Voice call a contact on WhatsApp",
+      "triggers": ["whatsapp call {contact}", "{contact} ko whatsapp call karo"],
+      "slots": ["contact"],
+      "risk": "call",
+      "steps": [
+        { "step": 1, "name": "open_app", "action": "launch", "target": { "package": "com.whatsapp" } },
+        { "step": 2, "name": "open_search", "action": "click", "target": { "idSuffix": "menuitem_search" } },
+        { "step": 3, "name": "type_contact", "action": "type_text", "target": { "idSuffix": "search_src_text" }, "value": "{contact}" },
+        { "step": 4, "name": "select_contact", "action": "click", "target": { "idSuffix": "conversations_row_contact_name", "textContains": "{contact}" }, "wait_for": { "windowChanged": true } },
+        { "step": 5, "name": "confirm_call", "action": "confirm", "prompt": "Call {contact} on WhatsApp?" },
+        { "step": 6, "name": "tap_call", "action": "click", "target": { "idSuffix": "voice_call", "desc": "Voice call" } }
+      ]
+    },
+    "video_call": {
+      "description": "Video call a contact on WhatsApp",
+      "triggers": ["whatsapp video call {contact}", "{contact} ko video call karo"],
+      "slots": ["contact"],
+      "risk": "call",
+      "steps": [
+        { "step": 1, "name": "open_app", "action": "launch", "target": { "package": "com.whatsapp" } },
+        { "step": 2, "name": "open_search", "action": "click", "target": { "idSuffix": "menuitem_search" } },
+        { "step": 3, "name": "type_contact", "action": "type_text", "target": { "idSuffix": "search_src_text" }, "value": "{contact}" },
+        { "step": 4, "name": "select_contact", "action": "click", "target": { "idSuffix": "conversations_row_contact_name", "textContains": "{contact}" }, "wait_for": { "windowChanged": true } },
+        { "step": 5, "name": "confirm_call", "action": "confirm", "prompt": "Video call {contact} on WhatsApp?" },
+        { "step": 6, "name": "tap_video", "action": "click", "target": { "idSuffix": "video_call", "desc": "Video call" } }
+      ]
+    },
+    "search": {
+      "description": "Search chats in WhatsApp",
+      "triggers": ["whatsapp search {query}"],
+      "slots": ["query"],
+      "steps": [
+        { "step": 1, "name": "open_app", "action": "launch", "target": { "package": "com.whatsapp" } },
+        { "step": 2, "name": "open_search", "action": "click", "target": { "idSuffix": "menuitem_search" } },
+        { "step": 3, "name": "type_query", "action": "type_text", "target": { "idSuffix": "search_src_text" }, "value": "{query}" }
+      ]
+    },
+    "read_last_message": {
+      "description": "Read the latest message in the open chat",
+      "triggers": ["read message", "read last message", "message padho"],
+      "slots": [],
+      "steps": [
+        { "step": 1, "name": "read", "action": "read_text", "target": { "idSuffix": "message_text" }, "options": { "last": true, "speak": true } }
+      ]
+    },
+    "reply": {
+      "description": "Reply in the currently open chat",
+      "triggers": ["reply {message}", "jawab do {message}"],
+      "slots": ["message"],
+      "risk": "send",
+      "steps": [
+        { "step": 1, "name": "type_message", "action": "type_text", "target": { "idSuffix": "entry" }, "value": "{message}" },
+        { "step": 2, "name": "confirm_send", "action": "confirm", "prompt": "Send reply \"{message}\"?" },
+        { "step": 3, "name": "send", "action": "click", "target": { "idSuffix": "send" } }
+      ]
+    },
+    "send_photo": {
+      "description": "Attach and send the latest photo in the open chat",
+      "triggers": ["send photo", "send latest photo", "photo bhejo"],
+      "slots": [],
+      "risk": "send",
+      "steps": [
+        { "step": 1, "name": "attach", "action": "click", "target": { "idSuffix": "input_attach_button", "desc": "Attach" } },
+        { "step": 2, "name": "gallery", "action": "click", "target": { "text": "Gallery" }, "wait_for": { "windowChanged": true } },
+        { "step": 3, "name": "pick_latest", "action": "click", "target": { "treePath": "RecyclerView/FrameLayout[0]" } },
+        { "step": 4, "name": "confirm_send", "action": "confirm", "prompt": "Send the selected photo?" },
+        { "step": 5, "name": "send", "action": "click", "target": { "idSuffix": "send" } }
+      ]
+    }
+  },
+  "selectorCache": {},
+  "macros": []
+}

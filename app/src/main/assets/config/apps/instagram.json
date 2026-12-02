@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "package": "com.instagram.android",
+  "match": {
+    "packages": ["com.instagram.android", "com.instagram.lite"],
+    "aliases": ["instagram", "insta", "इंस्टाग्राम"]
+  },
+  "behavior": { "launch": "package", "supportsClone": true, "popupDismiss": ["Not now", "Not Now", "Cancel"] },
+  "voice": { "vocabulary": ["instagram", "reels", "story", "dm"] },
+  "security": { "sendScreenToAI": "on_error_only", "confirm": ["send", "delete"] },
+  "ai": { "allowSelectorHealing": true, "maxTreeNodes": 200 },
+  "actions": {
+    "send_dm": {
+      "description": "Send a direct message",
+      "triggers": ["instagram message {contact} {message}", "{contact} ko insta pe {message} bhejo"],
+      "slots": ["contact", "message"],
+      "risk": "send",
+      "steps": [
+        { "step": 1, "name": "open_app", "action": "launch", "target": { "package": "com.instagram.android" } },
+        { "step": 2, "name": "open_inbox", "action": "click", "target": { "desc": "Message", "idSuffix": "action_bar_inbox_button" } },
+        { "step": 3, "name": "search", "action": "type_text", "target": { "idSuffix": "search_edit_text" }, "value": "{contact}" },
+        { "step": 4, "name": "pick", "action": "click", "target": { "textContains": "{contact}" }, "wait_for": { "windowChanged": true } },
+        { "step": 5, "name": "type_message", "action": "type_text", "target": { "idSuffix": "row_thread_composer_edittext" }, "value": "{message}" },
+        { "step": 6, "name": "confirm_send", "action": "confirm", "prompt": "Send \"{message}\" to {contact}?" },
+        { "step": 7, "name": "send", "action": "click", "target": { "text": "Send" } }
+      ]
+    },
+    "search": {
+      "description": "Search Instagram",
+      "triggers": ["instagram search {query}"],
+      "slots": ["query"],
+      "steps": [
+        { "step": 1, "name": "open_app", "action": "launch", "target": { "package": "com.instagram.android" } },
+        { "step": 2, "name": "tab_search", "action": "click", "target": { "desc": "Search and Explore" } },
+        { "step": 3, "name": "type_query", "action": "type_text", "target": { "idSuffix": "action_bar_search_edit_text" }, "value": "{query}" }
+      ]
+    },
+    "open_reels": {
+      "description": "Open Reels tab",
+      "triggers": ["open reels", "reels kholo"],
+      "slots": [],
+      "steps": [
+        { "step": 1, "name": "open_app", "action": "launch", "target": { "package": "com.instagram.android" } },
+        { "step": 2, "name": "tab_reels", "action": "click", "target": { "desc": "Reels" } }
+      ]
+    },
+    "open_stories": {
+      "description": "Open stories",
+      "triggers": ["open stories", "story dekho"],
+      "slots": [],
+      "steps": [
+        { "step": 1, "name": "open_app", "action": "launch", "target": { "package": "com.instagram.android" } },
+        { "step": 2, "name": "tab_home", "action": "click", "target": { "desc": "Home" } },
+        { "step": 3, "name": "first_story", "action": "click", "target": { "idSuffix": "reel_empty_badge" } }
+      ]
+    }
+  },
+  "selectorCache": {},
+  "macros": []
+}

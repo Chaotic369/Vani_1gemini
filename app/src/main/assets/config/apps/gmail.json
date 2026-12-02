@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "package": "com.google.android.gm",
+  "match": {
+    "packages": ["com.google.android.gm"],
+    "aliases": ["gmail", "mail", "email", "जीमेल"]
+  },
+  "behavior": { "launch": "package", "supportsClone": false, "popupDismiss": ["Got it", "Dismiss", "Skip"] },
+  "voice": { "vocabulary": ["gmail", "compose", "archive", "reply"] },
+  "security": { "sendScreenToAI": "never", "confirm": ["send", "delete"] },
+  "ai": { "allowSelectorHealing": false, "maxTreeNodes": 0 },
+  "actions": {
+    "compose": {
+      "description": "Compose an email",
+      "triggers": ["compose email to {contact} {message}", "{contact} ko email likho {message}"],
+      "slots": ["contact", "message"],
+      "risk": "send",
+      "steps": [
+        { "step": 1, "name": "open_app", "action": "launch", "target": { "package": "com.google.android.gm" } },
+        { "step": 2, "name": "compose", "action": "click", "target": { "idSuffix": "compose_button", "desc": "Compose" } },
+        { "step": 3, "name": "to", "action": "type_text", "target": { "idSuffix": "to" }, "value": "{contact}" },
+        { "step": 4, "name": "body", "action": "type_text", "target": { "idSuffix": "composearea_tap_trap_bottom" }, "value": "{message}" },
+        { "step": 5, "name": "confirm_send", "action": "confirm", "prompt": "Send this email to {contact}?" },
+        { "step": 6, "name": "send", "action": "click", "target": { "idSuffix": "send", "desc": "Send" } }
+      ]
+    },
+    "reply": {
+      "description": "Reply to the open email",
+      "triggers": ["reply to email {message}"],
+      "slots": ["message"],
+      "risk": "send",
+      "steps": [
+        { "step": 1, "name": "reply", "action": "click", "target": { "desc": "Reply" } },
+        { "step": 2, "name": "body", "action": "type_text", "target": { "idSuffix": "composearea_tap_trap_bottom" }, "value": "{message}" },
+        { "step": 3, "name": "confirm_send", "action": "confirm", "prompt": "Send this reply?" },
+        { "step": 4, "name": "send", "action": "click", "target": { "desc": "Send" } }
+      ]
+    },
+    "archive": {
+      "description": "Archive the open email",
+      "triggers": ["archive email", "email archive karo"],
+      "slots": [],
+      "steps": [{ "step": 1, "name": "archive", "action": "click", "target": { "desc": "Archive" } }]
+    },
+    "delete": {
+      "description": "Delete the open email",
+      "triggers": ["delete email", "email delete karo"],
+      "slots": [],
+      "risk": "delete",
+      "steps": [
+        { "step": 1, "name": "confirm_delete", "action": "confirm", "prompt": "Delete this email?" },
+        { "step": 2, "name": "delete", "action": "click", "target": { "desc": "Delete" } }
+      ]
+    }
+  },
+  "selectorCache": {},
+  "macros": []
+}

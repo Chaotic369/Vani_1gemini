@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "package": "org.telegram.messenger",
+  "match": {
+    "packages": ["org.telegram.messenger", "org.telegram.messenger.web", "org.thunderdog.challegram"],
+    "aliases": ["telegram", "tg", "टेलीग्राम"]
+  },
+  "behavior": { "launch": "package", "supportsClone": true, "popupDismiss": ["Not now", "Cancel"] },
+  "voice": { "vocabulary": ["telegram", "message", "channel"] },
+  "security": { "sendScreenToAI": "on_error_only", "confirm": ["send", "delete"] },
+  "ai": { "allowSelectorHealing": true, "maxTreeNodes": 200 },
+  "actions": {
+    "send_message": {
+      "description": "Send a Telegram message",
+      "triggers": ["telegram message {contact} {message}", "{contact} ko telegram pe {message} bhejo"],
+      "slots": ["contact", "message"],
+      "risk": "send",
+      "steps": [
+        { "step": 1, "name": "open_app", "action": "launch", "target": { "package": "org.telegram.messenger" } },
+        { "step": 2, "name": "open_search", "action": "click", "target": { "desc": "Search" } },
+        { "step": 3, "name": "type_contact", "action": "type_text", "target": { "classIndex": "android.widget.EditText[0]" }, "value": "{contact}" },
+        { "step": 4, "name": "pick", "action": "click", "target": { "textContains": "{contact}" }, "wait_for": { "windowChanged": true } },
+        { "step": 5, "name": "type_message", "action": "type_text", "target": { "classIndex": "android.widget.EditText[0]" }, "value": "{message}" },
+        { "step": 6, "name": "confirm_send", "action": "confirm", "prompt": "Send \"{message}\" to {contact}?" },
+        { "step": 7, "name": "send", "action": "click", "target": { "desc": "Send" } }
+      ]
+    },
+    "search": {
+      "description": "Search Telegram",
+      "triggers": ["telegram search {query}"],
+      "slots": ["query"],
+      "steps": [
+        { "step": 1, "name": "open_app", "action": "launch", "target": { "package": "org.telegram.messenger" } },
+        { "step": 2, "name": "open_search", "action": "click", "target": { "desc": "Search" } },
+        { "step": 3, "name": "type_query", "action": "type_text", "target": { "classIndex": "android.widget.EditText[0]" }, "value": "{query}" }
+      ]
+    }
+  },
+  "selectorCache": {},
+  "macros": []
+}

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "package": "android",
+  "match": {
+    "packages": ["android", "com.android.systemui", "com.android.settings"],
+    "aliases": ["system", "settings", "phone", "सेटिंग्स"]
+  },
+  "behavior": { "launch": "intent", "supportsClone": false, "popupDismiss": [] },
+  "voice": { "vocabulary": ["screenshot", "flashlight", "torch", "power menu", "settings"] },
+  "security": { "sendScreenToAI": "never", "confirm": ["delete", "wipe_data"] },
+  "ai": { "allowSelectorHealing": false, "maxTreeNodes": 0 },
+  "actions": {
+    "screenshot": {
+      "description": "Take a screenshot",
+      "triggers": ["take screenshot", "screenshot lo"],
+      "slots": [],
+      "steps": [{ "step": 1, "name": "shot", "action": "global", "value": "TAKE_SCREENSHOT" }]
+    },
+    "flashlight": {
+      "description": "Toggle the flashlight",
+      "triggers": ["flashlight", "torch"],
+      "slots": [],
+      "steps": [{ "step": 1, "name": "toggle", "action": "system", "value": "flashlight_toggle" }]
+    },
+    "power_menu": {
+      "description": "Open the power menu",
+      "triggers": ["power menu"],
+      "slots": [],
+      "steps": [{ "step": 1, "name": "power", "action": "global", "value": "POWER_DIALOG" }]
+    },
+    "screen_off": {
+      "description": "Lock the screen",
+      "triggers": ["screen off", "lock phone"],
+      "slots": [],
+      "steps": [{ "step": 1, "name": "lock", "action": "global", "value": "LOCK_SCREEN" }]
+    },
+    "search_apps": {
+      "description": "Search installed apps",
+      "triggers": ["search apps {query}"],
+      "slots": ["query"],
+      "steps": [
+        { "step": 1, "name": "home", "action": "global", "value": "HOME" },
+        { "step": 2, "name": "swipe_up", "action": "swipe", "target": { "xy": { "xPct": 0.5, "yPct": 0.85 } }, "options": { "toXPct": 0.5, "toYPct": 0.3 } },
+        { "step": 3, "name": "type_query", "action": "type_text", "target": { "classIndex": "android.widget.EditText[0]" }, "value": "{query}" }
+      ]
+    },
+    "open_settings": {
+      "description": "Open system settings",
+      "triggers": ["open settings", "settings kholo"],
+      "slots": [],
+      "steps": [{ "step": 1, "name": "settings", "action": "launch_intent", "value": "android.settings.SETTINGS" }]
+    }
+  },
+  "selectorCache": {},
+  "macros": []
+}

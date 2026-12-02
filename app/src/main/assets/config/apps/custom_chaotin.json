@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "package": "",
+  "_template": true,
+  "_comment": "Teachable target 'Chaotin'. Fill in the package name or teach a macro by voice.",
+  "match": { "packages": [], "aliases": ["chaotin", "chaotin app"] },
+  "behavior": { "launch": "package", "supportsClone": false, "popupDismiss": [] },
+  "voice": { "vocabulary": ["chaotin"] },
+  "security": { "sendScreenToAI": "on_error_only", "confirm": ["send", "pay", "delete"] },
+  "ai": { "allowSelectorHealing": true, "maxTreeNodes": 200 },
+  "actions": {},
+  "selectorCache": {},
+  "macros": []
+}

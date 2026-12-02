@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "package": "com.phonepe.app",
+  "match": {
+    "packages": ["com.phonepe.app", "com.google.android.apps.nbu.paisa.user", "net.one97.paytm"],
+    "aliases": ["phonepe", "phone pe", "फोनपे", "gpay", "paytm"]
+  },
+  "behavior": { "launch": "package", "supportsClone": false, "popupDismiss": ["Later", "Not now"] },
+  "voice": { "vocabulary": ["phonepe", "scan", "balance", "send money"] },
+  "security": {
+    "sendScreenToAI": "never",
+    "confirm": ["pay", "send"],
+    "hardBarriers": ["upi_pin", "password", "otp"],
+    "blockedScreenHints": ["Enter UPI PIN", "UPI PIN", "Enter PIN", "Enter OTP"]
+  },
+  "ai": { "allowSelectorHealing": false, "maxTreeNodes": 0 },
+  "actions": {
+    "scan_qr": {
+      "description": "Open the QR scanner",
+      "triggers": ["phonepe scan", "scan qr", "qr scan karo"],
+      "slots": [],
+      "steps": [
+        { "step": 1, "name": "open_app", "action": "launch", "target": { "package": "com.phonepe.app" } },
+        { "step": 2, "name": "tap_scan", "action": "click", "target": { "textContains": "Scan", "descContains": "Scan" } }
+      ]
+    },
+    "send_money": {
+      "description": "Start a transfer to a contact. Always stops before PIN entry.",
+      "triggers": ["send {amount} to {contact} on phonepe", "{contact} ko {amount} rupaye bhejo"],
+      "slots": ["contact", "amount"],
+      "risk": "pay",
+      "steps": [
+        { "step": 1, "name": "open_app", "action": "launch", "target": { "package": "com.phonepe.app" } },
+        { "step": 2, "name": "to_contact", "action": "click", "target": { "text": "To Contact" } },
+        { "step": 3, "name": "search_contact", "action": "type_text", "target": { "idSuffix": "search" }, "value": "{contact}" },
+        { "step": 4, "name": "pick_contact", "action": "click", "target": { "textContains": "{contact}" } },
+        { "step": 5, "name": "type_amount", "action": "type_text", "target": { "idSuffix": "amount" }, "value": "{amount}" },
+        { "step": 6, "name": "confirm_pay", "action": "confirm", "prompt": "Pay {amount} rupees to {contact}? You must enter the PIN yourself." },
+        { "step": 7, "name": "tap_pay", "action": "click", "target": { "textContains": "Pay" } },
+        { "step": 8, "name": "stop_at_pin", "action": "halt_for_user", "options": { "reason": "UPI PIN must be entered manually" } }
+      ]
+    },
+    "check_balance": {
+      "description": "Open balance check (PIN entry is left to the user)",
+      "triggers": ["check balance", "balance dikhao"],
+      "slots": [],
+      "steps": [
+        { "step": 1, "name": "open_app", "action": "launch", "target": { "package": "com.phonepe.app" } },
+        { "step": 2, "name": "tap_balance", "action": "click", "target": { "textContains": "Check Balance" } },
+        { "step": 3, "name": "stop_at_pin", "action": "halt_for_user", "options": { "reason": "UPI PIN must be entered manually" } }
+      ]
+    },
+    "history": {
+      "description": "Open transaction history",
+      "triggers": ["transaction history", "history dikhao"],
+      "slots": [],
+      "steps": [
+        { "step": 1, "name": "open_app", "action": "launch", "target": { "package": "com.phonepe.app" } },
+        { "step": 2, "name": "tap_history", "action": "click", "target": { "text": "History" } }
+      ]
+    }
+  },
+  "selectorCache": {},
+  "macros": []
+}

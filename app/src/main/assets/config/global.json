@@ -1,0 +1,47 @@
+{
+  "engine": {
+    "version": "1.0.0",
+    "primary_language": "en-IN",
+    "secondary_language": "hi",
+    "silence_timeout_ms": 500,
+    "fuzzy_match_threshold": 0.75,
+    "max_self_heal_retries": 2,
+    "step_wait_timeout_ms": 3000
+  },
+  "stt": {
+    "engine": "sherpa-onnx",
+    "model_path": "models/streaming_zipformer_bilingual",
+    "vosk_model_path": "models/vosk-model-small-hi-en",
+    "sample_rate": 16000,
+    "frame_ms": 20,
+    "partial_interval_ms": 100,
+    "vad": {
+      "engine": "silero",
+      "threshold": 0.5
+    },
+    "low_confidence_threshold": 0.40,
+    "fallback_to_system_speech": true,
+    "expose_recognition_service": true
+  },
+  "chat": {
+    "default_mode": "chat",
+    "default_pool": "chat_and_agent",
+    "stream_responses": true,
+    "send_screen_to_ai_default": "on_error_only",
+    "overlay_enabled": true,
+    "hide_overlay_on_sensitive_apps": true,
+    "history_retention_days": 90
+  },
+  "router": {
+    "tiers": ["commands", "app_actions", "macros", "ai_intent", "ai_agent"],
+    "agent_max_steps": 12,
+    "agent_step_timeout_ms": 8000
+  },
+  "safety": {
+    "require_confirmation": ["call", "send", "pay", "delete", "call_emergency", "send_funds", "delete_file", "wipe_data"],
+    "never_autofill": ["pin", "password", "otp"],
+    "blocked_input_classes": ["PasswordEditText", "PinEntryView"],
+    "log_every_action": true
+  },
+  "resolution_order": ["idSuffix", "text", "desc", "classIndex", "treePath", "ai", "ocr", "xy"]
+}
